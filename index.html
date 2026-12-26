@@ -1,39 +1,64 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bảng Sạc</title>
-<meta name="claude:search" content="Bảng điều khiển tiếng Việt cho củ sạc ba cổng: công suất, điện áp, dòng điện, nhiệt độ và chế độ sạc. Có chế độ xem thử với số liệu mẫu.">
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070a12"><title>Bảng Sạc</title>
 <style>
-:root{color-scheme:dark;--ac:#38bdf8}*{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#e8f0fa;font:14px/1.4 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:460px;margin:auto;padding:10px 10px calc(24px + env(safe-area-inset-bottom))}
-button{font:inherit;color:inherit;border:1px solid #ffffff1f;background:#ffffff0a;border-radius:12px;min-height:42px;cursor:pointer}
-header{display:flex;justify-content:space-between;align-items:center}h1{font-size:18px;margin:0}
-#go{background:var(--ac);color:#06121c;font-weight:700;border:0;padding:0 18px}
-#st{color:#8ea2bb;font-size:12px;margin:6px 0 10px;min-height:17px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.t{border-radius:16px;padding:12px;border:1px solid;min-width:0}
-.t small{display:block;text-transform:uppercase;font-size:11px;font-weight:700;color:#a9bbd2;letter-spacing:.4px}
-.t b{display:block;font:700 28px ui-monospace,Menlo,monospace;margin:4px 0;white-space:nowrap}.t span,.mu{color:#8ea2bb;font-size:12px}
-#ports>:last-child{grid-column:1/-1}
-.blue{background:#0e2a47;border-color:#2a6b9c}.org{background:#35231a;border-color:#8a5a2b}.pur{background:#251a45;border-color:#5b47a0}.grn{background:#10302a;border-color:#2b7a5c}
-.port{background:#111a2b;border-color:#ffffff1c}.port.live{border-color:var(--ac)}.port b{font-size:23px;color:var(--ac)}
-.head{display:flex;justify-content:space-between;align-items:center;gap:4px;font-weight:700}
-.pill{font-size:11px;padding:2px 8px;border-radius:99px;background:#ffffff14;color:#a9bbd2;white-space:nowrap}.live .pill{background:#14532d;color:#86efac}
-svg{display:block;width:100%;height:36px;margin-top:6px;background:#00000040;border-radius:8px}#big{height:90px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.seg button.on{background:var(--ac);color:#06121c;font-weight:700}
-.dots{display:flex;gap:8px;justify-content:center;margin-top:12px}.dots button{width:30px;min-height:30px;border-radius:50%;padding:0}
+:root{color-scheme:dark;--ac:#4de2c5;--mu:#8d9ab3}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#070a12;color:#f3f6ff;font:14px/1.4 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body:before{content:"";position:fixed;inset:-20% -30% auto;height:70vh;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 24%,transparent),transparent);pointer-events:none}
+main{position:relative;max-width:440px;margin:auto;padding:14px 16px calc(28px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center}h1{font-size:22px;margin:0;letter-spacing:-.5px}
+#go{min-height:40px;padding:0 20px;border-radius:99px;background:var(--ac);color:#04110e;font-weight:700;box-shadow:0 6px 24px color-mix(in srgb,var(--ac) 35%,transparent)}
+#st{color:var(--mu);font-size:12px;margin:8px 0 0;min-height:17px}
+.hero{position:relative;width:270px;height:262px;margin:10px auto 0}.hero circle{fill:none;stroke-linecap:round}
+#arc{transition:stroke-dasharray .6s;filter:drop-shadow(0 0 8px var(--ac))}
+.mid{position:absolute;inset:0 0 -8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mu{color:var(--mu);font-size:12px}
+.glass{background:linear-gradient(160deg,#ffffff12,#ffffff06);border:1px solid #ffffff14;border-radius:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 0;text-align:center}.stats div+div{border-left:1px solid #ffffff14}.stats b{display:block;font-size:18px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;margin:10px 0}.seg button{min-height:46px;border-radius:17px;color:var(--mu);font-weight:600;transition:.2s}
+.seg button.on{background:var(--ac);color:#04110e}
+.port{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:center;padding:14px 16px;margin-bottom:10px}
+.tag{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:800;font-size:16px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.port.live{border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 8px 30px color-mix(in srgb,var(--c) 14%,transparent)}
+.port b{font-size:27px;letter-spacing:-1px}.port small{font-size:13px;color:var(--mu);margin-left:2px}.name{font-weight:650}
+.port svg{grid-column:1/-1;width:100%;height:42px;margin-top:8px}
+.big{padding:14px 16px}.big svg{width:100%;height:90px;display:block;margin-top:8px}
+.dots{display:flex;gap:14px;justify-content:center;margin-top:16px}.dots button{width:28px;height:28px;border-radius:50%;border:3px solid #070a12;outline:1px solid #ffffff33}
+.ctl{grid-column:1/-1;display:flex;gap:8px;margin-top:10px}.ctl button,.ctl select,.tool{min-height:42px;border-radius:13px;border:1px solid #ffffff1f;background:#ffffff0a;color:inherit;font:inherit;padding:0 10px;flex:1}
+.ctl button.on{background:var(--c);color:#04110e;font-weight:700}.note{grid-column:1/-1;margin-top:6px}.opt{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;margin-top:10px;gap:10px}.opt select{background:#111827;color:inherit;border:1px solid #ffffff1f;border-radius:10px;padding:8px;font:inherit}
+#warn{display:none;margin-top:10px;padding:12px;border-radius:16px;background:#7f1d1d;font-weight:700;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.tiles,#ports{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tile{border:1px solid;border-radius:18px;padding:12px;min-width:0}.tile small{display:block;text-transform:uppercase;font-weight:700;font-size:11px;color:#b6c4de}
+.tile b{display:block;font:700 27px ui-monospace,Menlo,monospace;margin:6px 0;white-space:nowrap}.tile span{font-size:12px;color:var(--mu)}
+.t1{background:#0d2b45;border-color:#2b6f9e}.t2{background:#38241a;border-color:#94602c}.t3{background:#27194a;border-color:#6049aa}.t4{background:#0f322a;border-color:#2b8060}#mode{font-size:19px;line-height:33px}
+#tot{font-size:27px;letter-spacing:0;line-height:inherit}.port{align-items:stretch}
+#ports{margin-bottom:10px}#ports>:last-child{grid-column:1/-1}
+.port.port{display:flex;flex-direction:column;align-items:stretch;padding:12px;margin:0;min-width:0;border-radius:18px;background:#101828}
+.row1{display:flex;justify-content:space-between;align-items:center;gap:4px;font-weight:700}.pill{font-size:10px;padding:3px 7px;border-radius:99px;background:#ffffff14;color:#a9bbd2;white-space:nowrap}.port.live .pill{background:#14532d;color:#86efac}
+.port b{font:700 26px ui-monospace,Menlo,monospace;color:var(--c);margin-top:8px}.port .val small{color:var(--c);font-size:16px}
+.port svg{width:100%;height:44px;margin-top:6px;background:#00000050;border-radius:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ctl button{padding:0 4px;flex:1;min-width:0}.ctl select{flex:1 0 100%}
+.ctl button[id^=on]{border-color:#34d399;color:#a7f3d0}.ctl button[id^=off]{border-color:#9f3a52;color:#fecdd3}
+.ctl button[id^=on].on{background:#059669;color:#fff}.ctl button[id^=off].on{background:#9f1239;color:#fff}
+.note{margin-top:6px}
 </style></head><body><main>
-<header><h1>⚡ Bảng Sạc</h1><button id="go">Kết nối</button></header>
+<header><h1>Bảng Sạc</h1><button id="go">Kết nối</button></header>
 <p id="st">Tắt hẳn app AOHI trước khi kết nối.</p>
-<div class="g2">
-<div class="t blue"><small>Tổng công suất</small><b id="tot">–</b><span>Cộng các cổng</span></div>
-<div class="t org"><small>Đỉnh phiên này</small><b id="peak">–</b><span>Cao nhất</span></div>
-<div class="t pur"><small>Nhiệt độ sạc</small><b id="tmp">– °C</b><span id="wh">0.00 Wh đã sạc</span></div>
-<div class="t grn"><small>Chế độ sạc</small><b id="mode" style="font-size:21px">–</b><span>Chọn bên dưới</span></div>
+<div id="warn" role="alert">⚠ Củ sạc đang nóng</div>
+<div class="tiles">
+<div class="tile t1"><small>Tổng công suất ra</small><b id="tot">–</b><span>Cộng các cổng</span></div>
+<div class="tile t2"><small>Đỉnh tải phiên</small><b id="peak">–</b><span><i id="wh" style="font-style:normal">0.00</i> Wh đã sạc</span></div>
+<div class="tile t3"><small>Nhiệt độ củ sạc</small><b id="tmp">–</b><span>Cảm biến trong sạc</span></div>
+<div class="tile t4"><small>Chế độ sạc</small><b id="mode">–</b><span>Chọn bên dưới</span></div>
 </div>
-<div class="seg"><button data-m="1">Turbo</button><button data-m="2">Thông minh</button><button data-m="3">Tùy chỉnh</button></div>
-<div class="g2" id="ports"></div>
-<div class="t port" style="margin-top:8px"><small>Đồ thị tổng công suất · <span id="mx">0 W</span></small><svg id="big" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline id="lt" fill="none" stroke="var(--ac)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
-<div class="dots"><button data-c="#38bdf8" style="background:#38bdf8" aria-label="Màu xanh dương"></button><button data-c="#34d399" style="background:#34d399" aria-label="Màu xanh lá"></button><button data-c="#fb923c" style="background:#fb923c" aria-label="Màu cam"></button><button data-c="#c084fc" style="background:#c084fc" aria-label="Màu tím"></button></div>
+<div class="glass seg"><button data-m="1">Turbo</button><button data-m="2">Thông minh</button><button data-m="3">Tùy chỉnh</button></div>
+<div id="ports"></div>
+<div class="glass big"><span class="mu">Tổng công suất · <span id="mx">0 W</span></span><svg id="big" viewBox="0 0 120 34" preserveAspectRatio="none"></svg></div>
+<div class="glass opt"><span>Cảnh báo nóng từ</span><select id="hot"><option value="50">50°C</option><option value="60" selected>60°C</option><option value="70">70°C</option></select></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="tool glass" id="csv" style="min-height:46px;flex:1">Chép lịch sử</button><button class="tool glass" id="reset" style="min-height:46px;flex:1">Đặt lại số đo</button></div>
+<details class="glass" style="padding:12px 16px;margin-top:10px"><summary>Chẩn đoán</summary><div class="mu" id="diag" style="margin-top:8px;word-break:break-all">Chưa có dữ liệu</div></details>
+<div class="dots"><button data-c="#4de2c5" style="background:#4de2c5" aria-label="Màu ngọc"></button><button data-c="#6aa8ff" style="background:#6aa8ff" aria-label="Màu xanh dương"></button><button data-c="#ffac5f" style="background:#ffac5f" aria-label="Màu cam"></button><button data-c="#c79bff" style="background:#c79bff" aria-label="Màu tím"></button></div>
 </main>
 <script>
 // Khung: 55 AA 00 seq cmd flag lenH lenL data tổng-kiểm-tra
@@ -41,30 +66,62 @@ function frame(seq,cmd,data=[]){const f=[0x55,0xAA,0,seq&255,cmd,0,data.length>>
 function makeParser(onFrame){let b=[];return chunk=>{b.push(...chunk);while(b.length>=9){if(b[0]!==0x55||b[1]!==0xAA){b.shift();continue}const n=9+(b[6]<<8|b[7]);if(n>512){b.shift();continue}if(b.length<n)break;const f=b.splice(0,n);if((f.slice(0,-1).reduce((a,c)=>a+c,0)&255)===f[n-1])onFrame(f[4],f.slice(8,-1))}}}
 // Dữ liệu: [mã, độ dài, giá trị...]
 function fields(d){const o={};for(let i=0;i+2<=d.length;i+=2+d[i+1])o[d[i]]=d.slice(i+2,i+2+d[i+1]).reduce((a,c)=>a*256+c,0);return o}
-const $=i=>document.getElementById(i),PORTS=[['C1',3],['C2',8],['A',13]],S={};let w=null,seq=0,timer=null,queue=Promise.resolve();
+const $=i=>document.getElementById(i),PORTS=[['C1',3],['C2',8],['A',13]],S={};let w=null,device=null,wake=null,seq=0,timer=null,queue=Promise.resolve();
 const H=[[],[],[]],TH=[];let demo=null,peak=0,wh=0,lastT=0;const NAME={1:'Turbo',2:'Thông minh',3:'Tùy chỉnh'};
-PORTS.forEach(([n])=>$('ports').insertAdjacentHTML('beforeend',`<div class="t port" id="c${n}"><div class="head">${n==='A'?'USB-A':'USB-'+n}<span class="pill" id="s${n}">Chờ</span></div><b id="p${n}">–</b><span id="v${n}">Chưa có số liệu</span><svg viewBox="0 0 120 34" preserveAspectRatio="none"><polyline id="l${n}" fill="none" stroke="var(--ac)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>`));
-const line=(id,a)=>{const m=Math.max(10,...a);$(id).setAttribute('points',a.map((x,j)=>`${j*120/59},${32-x/m*30}`).join(' '))};
+const COL={C1:'#4de2c5',C2:'#ffac5f',A:'#c79bff'};
+PORTS.forEach(([n])=>$('ports').insertAdjacentHTML('beforeend',`<div class="glass port" id="c${n}" style="--c:${COL[n]}"><div class="row1"><span>USB-${n}</span><span class="pill" id="s${n}">Chờ</span></div><div class="val"><b id="p${n}">–</b> <small>W</small></div><div class="mu" id="v${n}">Chưa có số liệu</div><svg id="l${n}" viewBox="0 0 120 34" preserveAspectRatio="none"></svg></div>`));
+const line=(id,a)=>{const m=Math.max(10,...a),c=id==='big'?'var(--ac)':'var(--c)',p=a.map((x,j)=>`${(a.length>1?j*120/(a.length-1):0).toFixed(1)},${(32-x/m*29).toFixed(1)}`).join(' ');
+$(id).innerHTML=a.length<2?'':`<polygon points="0,34 ${p} 120,34" style="fill:${c};opacity:.14"/><polyline points="${p}" fill="none" style="stroke:${c}" stroke-width="2" vector-effect="non-scaling-stroke"/>`};
 const keep=(a,x)=>{a.push(x);if(a.length>60)a.shift()};
 function theme(c){document.documentElement.style.setProperty('--ac',c);try{localStorage.setItem('mau',c)}catch(e){}}
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>theme(b.dataset.c));try{const c=localStorage.getItem('mau');if(c)theme(c)}catch(e){}
 const send=(cmd,data)=>queue=queue.then(()=>w&&w.writeValueWithoutResponse(frame(seq++,cmd,data))).catch(e=>$('st').textContent='Lỗi gửi: '+e.message);
 function show(){let t=0;PORTS.forEach(([n,k],i)=>{const V=S[k],I=S[k+1],P=S[k+2],w=(P||0)/10;t+=w;keep(H[i],w);
-$('p'+n).textContent=P==null?'–':w.toFixed(1)+' W';if(V!=null)$('v'+n).textContent=`${(V/1000).toFixed(2)} V · ${((I||0)/1000).toFixed(2)} A`;
-$('c'+n).className='t port'+(w>0.5?' live':'');$('s'+n).textContent=w>0.5?'Đang sạc':'Chờ';line('l'+n,H[i])});
-const now=Date.now();if(lastT)wh+=t*Math.min(5000,now-lastT)/3600000;lastT=now;peak=Math.max(peak,t);keep(TH,t);line('lt',TH);
-$('tot').textContent=t.toFixed(1)+' W';$('peak').textContent=peak.toFixed(1)+' W';$('mx').textContent='cao nhất '+Math.max(...TH).toFixed(0)+' W';
-$('wh').textContent=wh.toFixed(2)+' Wh đã sạc';$('tmp').textContent=S[2]==null?'– °C':S[2]+' °C';$('mode').textContent=NAME[S[1]]||'–';
+$('p'+n).textContent=P==null?'–':w.toFixed(1);if(V!=null)$('v'+n).textContent=`${(V/1000).toFixed(2)} V · ${((I||0)/1000).toFixed(2)} A`;
+$('c'+n).className='glass port'+(w>0.5?' live':'');$('s'+n).textContent=w>0.5?'Đang cấp':'Chờ';line('l'+n,H[i])});
+const now=Date.now();if(lastT)wh+=t*Math.min(5000,now-lastT)/3600000;lastT=now;peak=Math.max(peak,t);keep(TH,t);line('big',TH);
+$('tot').textContent=t.toFixed(1)+' W';$('peak').textContent=peak.toFixed(0)+' W';$('mx').textContent='cao nhất '+Math.max(...TH).toFixed(0)+' W';
+$('mode').textContent={1:'Turbo',2:'Thông minh',3:'Tùy chỉnh'}[S[1]]||'–';
+$('wh').textContent=wh.toFixed(2);$('tmp').textContent=S[2]==null?'–':S[2]+' °C';
 document.querySelectorAll('[data-m]').forEach(b=>b.className=+b.dataset.m===S[1]?'on':'')}
-const parse=makeParser((cmd,d)=>{if(cmd===4){Object.assign(S,fields(d));show()}});
+const parse=makeParser((cmd,d)=>{if(cmd===4){Object.assign(S,fields(d));flags(d);show();watch();controls()}});
 const canBT=!!navigator.bluetooth;
-function preview(){if(demo)return;$('st').textContent='XEM THỬ: số liệu mẫu, không nối sạc. Muốn nối thật, mở bằng Bluefy.';let x=0;const step=()=>{const m=S[1]||2,a=(m===3?45:m===1?96:66)+Math.sin(x++/3)*3;Object.assign(S,{1:m,2:32,3:20000,4:Math.round(a*50),5:Math.round(a*10),8:9000,9:2000+Math.round(Math.sin(x/2)*100),10:180+Math.round(Math.sin(x/2)*9),13:5000,14:900,15:45});show()};step();demo=setInterval(step,1000)}
+function preview(){if(demo)return;$('st').textContent='XEM THỬ: số liệu mẫu, không nối sạc. Muốn nối thật, mở bằng Bluefy.';let x=0;const step=()=>{const m=S[1]||2,a=(m===3?45:m===1?96:66)+Math.sin(x++/3)*3;Object.assign(S,{1:m,2:32,3:20000,4:Math.round(a*50),5:Math.round(a*10),8:9000,9:2000+Math.round(Math.sin(x/2)*100),10:180+Math.round(Math.sin(x/2)*9),13:5000,14:900,15:45});if(!demoOn.C1)S[4]=S[5]=0;if(!demoOn.C2)S[9]=S[10]=0;if(!demoOn.A)S[14]=S[15]=0;show();watch()};demo=1;step();controls();demo=setInterval(step,1000)}
 if(!canBT){$('go').textContent='Xem thử';}
 $('go').onclick=async()=>{if(!canBT)return preview();try{
 const dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'AOC-'}],optionalServices:[0xffff]});
 const s=await(await dev.gatt.connect()).getPrimaryService(0xffff),rx=await s.getCharacteristic(0x1234);w=await s.getCharacteristic('07af27a5-9c22-11ea-9afe-02fcdc4e7412');
 rx.addEventListener('characteristicvaluechanged',e=>parse(new Uint8Array(e.target.value.buffer)));await rx.startNotifications();
 dev.addEventListener('gattserverdisconnected',()=>{clearInterval(timer);w=null;$('st').textContent='Mất kết nối, bấm Kết nối lại.'},{once:true});
-$('st').textContent='Đã kết nối '+dev.name;seq=0;await send(1);await send(4);await send(2);await send(3);clearInterval(timer);timer=setInterval(()=>send(4),1000)}catch(e){$('st').textContent=e.message}};
+device=dev;$('st').textContent='Đã kết nối '+dev.name;try{wake=await navigator.wakeLock?.request('screen')}catch(e){}setTimeout(()=>{if(w)learned()},3500);seq=0;await send(1);await send(4);await send(2);await send(3);clearInterval(timer);timer=setInterval(()=>send(4),1000)}catch(e){$('st').textContent=e.message}};
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(demo){S[1]=+b.dataset.m;return show()}if(!w)return $('st').textContent='Hãy kết nối trước.';send(5,[1,1,+b.dataset.m])});
+// ---- Bật/tắt cổng, hẹn giờ, tự ngắt ----
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const MAP=load('cong',{}),FL={},OFF={},AUTO=load('tudong',{}),IDLE={},USED={},LOG=[],demoOn={C1:true,C2:true,A:true};
+PORTS.forEach(([n])=>{$('c'+n).insertAdjacentHTML('beforeend',`<div class="ctl" id="ctl${n}"><button id="on${n}">Bật</button><button id="off${n}">Tắt</button><select id="tm${n}" aria-label="Hẹn giờ tắt cổng ${n}"><option value="0">⏱ Hẹn tắt</option><option value="1">1 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">1 giờ</option><option value="120">2 giờ</option><option value="240">4 giờ</option></select></div><div class="ctl" id="lr${n}"><button id="learn${n}">⚙ Cài Bật/Tắt ${n}</button></div><label class="note mu" id="al${n}"><input type="checkbox" id="au${n}"> Tự tắt khi thiết bị gần đầy</label><div class="note mu" id="nt${n}"></div>`);
+$('on'+n).onclick=()=>setPort(n,true);$('off'+n).onclick=()=>setPort(n,false);
+$('tm'+n).onchange=e=>{const m=+e.target.value;if(m)OFF[n]=Date.now()+m*60000;else delete OFF[n];$('nt'+n).textContent='';tick()};
+$('au'+n).checked=!!AUTO[n];$('au'+n).onchange=e=>{AUTO[n]=e.target.checked;IDLE[n]=0;USED[n]=false;store('tudong',AUTO)};
+$('learn'+n).onclick=()=>{if(!w)return $('nt'+n).textContent='Hãy kết nối sạc trước.';store('hoc',{port:n,base:{...FL}});w=null;clearInterval(timer);device.gatt.disconnect();
+$('st').textContent=`Đã ghi nhớ. Giờ mở app AOHI, TẮT cổng ${n}, tắt hẳn app đó, rồi quay lại đây bấm Kết nối.`}});
+const ready=n=>!!demo||!!MAP[n];
+function controls(){PORTS.forEach(([n])=>{$('ctl'+n).style.display=$('al'+n).style.display=ready(n)?'':'none';$('lr'+n).style.display=ready(n)?'none':'';
+const v=demo?demoOn[n]:MAP[n]&&FL[MAP[n].dp]!=null?FL[MAP[n].dp]===1:null;$('on'+n).className=v===true?'on':'';$('off'+n).className=v===false?'on':''})}
+async function setPort(n,on){if(demo){demoOn[n]=on;return controls()}if(!w){$('nt'+n).textContent='Chưa kết nối sạc, lệnh chưa được gửi.';return false}
+const dp=MAP[n].dp;await send(5,[dp,1,on?1:0]);setTimeout(()=>send(4),300);setTimeout(()=>{if(w&&FL[dp]!==(on?1:0))$('nt'+n).textContent='Sạc chưa xác nhận lệnh, hãy kiểm tra cổng.'},2500);return true}
+function learned(){const h=load('hoc',null);if(!h)return;store('hoc',null);const ch=Object.keys(FL).filter(k=>h.base[k]!=null&&h.base[k]!==FL[k]),k=+ch[0],n=h.port;
+if(ch.length===1&&h.base[k]===1&&FL[k]===0&&!Object.values(MAP).some(m=>m.dp===k)){MAP[n]={dp:k};store('cong',MAP);$('st').textContent=`Đã cài xong cổng ${n}. Bấm Bật để mở lại.`}
+else $('st').textContent=`Chưa nhận ra mã cổng ${n} (${ch.length} mục thay đổi). Kiểm tra: trước khi cài cổng đang BẬT, và đã TẮT nó trong app AOHI.`;controls()}
+function flags(d){for(let i=0;i+2<=d.length;i+=2+d[i+1])if(d[i+1]===1&&d[i]!==1&&d[i]!==2)FL[d[i]]=d[i+2]}
+function watch(){const now=Date.now();$('warn').style.display=S[2]>=+$('hot').value?'block':'none';
+$('diag').textContent=Object.keys(S).length?Object.entries(S).map(([k,v])=>`${k}=${v}`).join('  ·  '):'Chưa có dữ liệu';
+if(S[3]!=null)LOG.push([new Date().toLocaleTimeString('vi-VN'),...PORTS.map(([n,k])=>((S[k+2]||0)/10))]);if(LOG.length>7200)LOG.shift();
+PORTS.forEach(([n,k])=>{if(!AUTO[n]||!ready(n))return;const p=(S[k+2]||0)/10;if(p>5){USED[n]=true;IDLE[n]=0}else if(USED[n]&&p<2){IDLE[n]=IDLE[n]||now;if(now-IDLE[n]>300000){USED[n]=false;setPort(n,false);$('nt'+n).textContent='Đã tự tắt vì gần đầy.'}}else IDLE[n]=0})}
+function tick(){PORTS.forEach(([n])=>{if(!OFF[n])return;const s=Math.ceil((OFF[n]-Date.now())/1000);
+if(s>0){$('nt'+n).textContent=`Tắt sau ${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')} · giữ app đang mở`;return}
+if(!w&&!demo){$('nt'+n).textContent='Hết giờ nhưng mất kết nối. Sẽ tắt khi kết nối lại.';return}
+delete OFF[n];$('tm'+n).value='0';setPort(n,false);$('nt'+n).textContent='Đã tắt theo hẹn giờ.'});controls()}
+setInterval(tick,1000);controls();
+$('csv').onclick=()=>{const t='Giờ,C1 (W),C2 (W),A (W)\n'+LOG.map(r=>r.join(',')).join('\n');navigator.clipboard.writeText(t).then(()=>$('st').textContent=`Đã chép ${LOG.length} dòng.`,()=>$('st').textContent='Không chép được trên trình duyệt này.')};
+$('reset').onclick=()=>{peak=0;wh=0;LOG.length=0;TH.length=0;H.forEach(a=>a.length=0);show()};
 </script></body></html>
