@@ -2,36 +2,38 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bảng Sạc</title>
 <meta name="claude:search" content="Bảng điều khiển tiếng Việt cho củ sạc ba cổng: công suất, điện áp, dòng điện, nhiệt độ và chế độ sạc. Có chế độ xem thử với số liệu mẫu.">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 50% 0,#17324a,#090d14 70%) #090d14;color:#eef4fb;font:15px/1.4 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:430px;margin:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
-header{display:flex;justify-content:space-between;align-items:center}h1{font-size:19px;margin:0}
-button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
-#go{background:linear-gradient(135deg,#38e1c6,#4aa8ff);color:#06121c;font-weight:700;border-radius:99px;padding:10px 18px}
-#st{color:#8fa3b8;font-size:13px;margin:8px 0 0;min-height:18px}
-.hero{position:relative;width:250px;height:250px;margin:8px auto}
-.hero svg{transform:rotate(135deg)}.hero circle{fill:none;stroke-width:14;stroke-linecap:round}
-#arc{transition:stroke-dasharray .6s}
-.mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#tot{font-size:56px;font-weight:750;letter-spacing:-2px}.mu{color:#8fa3b8;font-size:13px}
-#tmp{margin-top:6px;padding:3px 12px;border-radius:99px;background:#ffffff12}
-.card{background:#ffffff0d;border:1px solid #ffffff14;border-radius:20px;padding:14px 16px;margin-bottom:10px}
-.top{display:flex;align-items:center;gap:12px}
-.tag{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
-.card b.w{margin-left:auto;font-size:25px}.card svg{display:block;width:100%;height:34px;margin-top:8px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#ffffff0d;border:1px solid #ffffff14;border-radius:18px;padding:4px;margin:16px 0 0}
-.seg button{padding:13px 2px;border-radius:14px;color:#8fa3b8;font-weight:600}
-.seg button.on{background:linear-gradient(135deg,#38e1c6,#4aa8ff);color:#06121c}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:dark;--ac:#38bdf8}*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#e8f0fa;font:14px/1.4 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:460px;margin:auto;padding:10px 10px calc(24px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:1px solid #ffffff1f;background:#ffffff0a;border-radius:12px;min-height:42px;cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center}h1{font-size:18px;margin:0}
+#go{background:var(--ac);color:#06121c;font-weight:700;border:0;padding:0 18px}
+#st{color:#8ea2bb;font-size:12px;margin:6px 0 10px;min-height:17px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t{border-radius:16px;padding:12px;border:1px solid;min-width:0}
+.t small{display:block;text-transform:uppercase;font-size:11px;font-weight:700;color:#a9bbd2;letter-spacing:.4px}
+.t b{display:block;font:700 28px ui-monospace,Menlo,monospace;margin:4px 0;white-space:nowrap}.t span,.mu{color:#8ea2bb;font-size:12px}
+#ports>:last-child{grid-column:1/-1}
+.blue{background:#0e2a47;border-color:#2a6b9c}.org{background:#35231a;border-color:#8a5a2b}.pur{background:#251a45;border-color:#5b47a0}.grn{background:#10302a;border-color:#2b7a5c}
+.port{background:#111a2b;border-color:#ffffff1c}.port.live{border-color:var(--ac)}.port b{font-size:23px;color:var(--ac)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:4px;font-weight:700}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;background:#ffffff14;color:#a9bbd2;white-space:nowrap}.live .pill{background:#14532d;color:#86efac}
+svg{display:block;width:100%;height:36px;margin-top:6px;background:#00000040;border-radius:8px}#big{height:90px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.seg button.on{background:var(--ac);color:#06121c;font-weight:700}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:12px}.dots button{width:30px;min-height:30px;border-radius:50%;padding:0}
 </style></head><body><main>
-<header><h1>Bảng Sạc</h1><button id="go">Kết nối</button></header>
+<header><h1>⚡ Bảng Sạc</h1><button id="go">Kết nối</button></header>
 <p id="st">Tắt hẳn app AOHI trước khi kết nối.</p>
-<div class="hero"><svg viewBox="0 0 250 250" width="250" height="250"><defs><linearGradient id="g"><stop stop-color="#38e1c6"/><stop offset="1" stop-color="#4aa8ff"/></linearGradient></defs>
-<circle cx="125" cy="125" r="110" stroke="#ffffff12" stroke-dasharray="518 692"/><circle id="arc" cx="125" cy="125" r="110" stroke="url(#g)" stroke-dasharray="0 692" opacity="0"/></svg>
-<div class="mid"><span class="mu">Tổng công suất</span><span id="tot">–</span><span class="mu">watt</span><span class="mu" id="tmp">– °C</span></div></div>
-<div id="ports"></div>
+<div class="g2">
+<div class="t blue"><small>Tổng công suất</small><b id="tot">–</b><span>Cộng các cổng</span></div>
+<div class="t org"><small>Đỉnh phiên này</small><b id="peak">–</b><span>Cao nhất</span></div>
+<div class="t pur"><small>Nhiệt độ sạc</small><b id="tmp">– °C</b><span id="wh">0.00 Wh đã sạc</span></div>
+<div class="t grn"><small>Chế độ sạc</small><b id="mode" style="font-size:21px">–</b><span>Chọn bên dưới</span></div>
+</div>
 <div class="seg"><button data-m="1">Turbo</button><button data-m="2">Thông minh</button><button data-m="3">Tùy chỉnh</button></div>
-<p class="mu" style="text-align:center">Đổi chế độ xong, hãy đối chiếu trên màn hình củ sạc.</p>
+<div class="g2" id="ports"></div>
+<div class="t port" style="margin-top:8px"><small>Đồ thị tổng công suất · <span id="mx">0 W</span></small><svg id="big" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline id="lt" fill="none" stroke="var(--ac)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="dots"><button data-c="#38bdf8" style="background:#38bdf8" aria-label="Màu xanh dương"></button><button data-c="#34d399" style="background:#34d399" aria-label="Màu xanh lá"></button><button data-c="#fb923c" style="background:#fb923c" aria-label="Màu cam"></button><button data-c="#c084fc" style="background:#c084fc" aria-label="Màu tím"></button></div>
 </main>
 <script>
 // Khung: 55 AA 00 seq cmd flag lenH lenL data tổng-kiểm-tra
@@ -40,14 +42,20 @@ function makeParser(onFrame){let b=[];return chunk=>{b.push(...chunk);while(b.le
 // Dữ liệu: [mã, độ dài, giá trị...]
 function fields(d){const o={};for(let i=0;i+2<=d.length;i+=2+d[i+1])o[d[i]]=d.slice(i+2,i+2+d[i+1]).reduce((a,c)=>a*256+c,0);return o}
 const $=i=>document.getElementById(i),PORTS=[['C1',3],['C2',8],['A',13]],S={};let w=null,seq=0,timer=null,queue=Promise.resolve();
-const COL=['#38e1c6','#ffb454','#b69cff'],H=[[],[],[]];let demo=null;
-PORTS.forEach(([n],i)=>$('ports').insertAdjacentHTML('beforeend',`<div class="card" style="--c:${COL[i]}"><div class="top"><span class="tag">${n}</span><div><div>${n==='A'?'USB-A':'USB-C'}</div><div class="mu" id="v${n}">Chưa có số liệu</div></div><b class="w" id="p${n}">–</b></div><svg viewBox="0 0 120 34" preserveAspectRatio="none"><polyline id="l${n}" fill="none" stroke="${COL[i]}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>`));
+const H=[[],[],[]],TH=[];let demo=null,peak=0,wh=0,lastT=0;const NAME={1:'Turbo',2:'Thông minh',3:'Tùy chỉnh'};
+PORTS.forEach(([n])=>$('ports').insertAdjacentHTML('beforeend',`<div class="t port" id="c${n}"><div class="head">${n==='A'?'USB-A':'USB-'+n}<span class="pill" id="s${n}">Chờ</span></div><b id="p${n}">–</b><span id="v${n}">Chưa có số liệu</span><svg viewBox="0 0 120 34" preserveAspectRatio="none"><polyline id="l${n}" fill="none" stroke="var(--ac)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>`));
+const line=(id,a)=>{const m=Math.max(10,...a);$(id).setAttribute('points',a.map((x,j)=>`${j*120/59},${32-x/m*30}`).join(' '))};
+const keep=(a,x)=>{a.push(x);if(a.length>60)a.shift()};
+function theme(c){document.documentElement.style.setProperty('--ac',c);try{localStorage.setItem('mau',c)}catch(e){}}
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>theme(b.dataset.c));try{const c=localStorage.getItem('mau');if(c)theme(c)}catch(e){}
 const send=(cmd,data)=>queue=queue.then(()=>w&&w.writeValueWithoutResponse(frame(seq++,cmd,data))).catch(e=>$('st').textContent='Lỗi gửi: '+e.message);
-function show(){let t=0;PORTS.forEach(([n,k],i)=>{const V=S[k],I=S[k+1],P=S[k+2];if(P!=null){t+=P/10;H[i].push(P/10);if(H[i].length>40)H[i].shift()}
-$('p'+n).textContent=P==null?'–':(P/10).toFixed(1)+' W';if(V!=null)$('v'+n).textContent=`${(V/1000).toFixed(1)} V · ${((I||0)/1000).toFixed(2)} A`;
-const m=Math.max(10,...H[i]);$('l'+n).setAttribute('points',H[i].map((x,j)=>`${j*120/39},${32-x/m*30}`).join(' '))});
-$('tot').textContent=t.toFixed(t<100?1:0);const f=Math.min(1,t/170);$('arc').setAttribute('stroke-dasharray',518*f+' 692');$('arc').setAttribute('opacity',f>0?1:0);
-$('tmp').textContent=S[2]==null?'– °C':S[2]+' °C';document.querySelectorAll('[data-m]').forEach(b=>b.className=+b.dataset.m===S[1]?'on':'')}
+function show(){let t=0;PORTS.forEach(([n,k],i)=>{const V=S[k],I=S[k+1],P=S[k+2],w=(P||0)/10;t+=w;keep(H[i],w);
+$('p'+n).textContent=P==null?'–':w.toFixed(1)+' W';if(V!=null)$('v'+n).textContent=`${(V/1000).toFixed(2)} V · ${((I||0)/1000).toFixed(2)} A`;
+$('c'+n).className='t port'+(w>0.5?' live':'');$('s'+n).textContent=w>0.5?'Đang sạc':'Chờ';line('l'+n,H[i])});
+const now=Date.now();if(lastT)wh+=t*Math.min(5000,now-lastT)/3600000;lastT=now;peak=Math.max(peak,t);keep(TH,t);line('lt',TH);
+$('tot').textContent=t.toFixed(1)+' W';$('peak').textContent=peak.toFixed(1)+' W';$('mx').textContent='cao nhất '+Math.max(...TH).toFixed(0)+' W';
+$('wh').textContent=wh.toFixed(2)+' Wh đã sạc';$('tmp').textContent=S[2]==null?'– °C':S[2]+' °C';$('mode').textContent=NAME[S[1]]||'–';
+document.querySelectorAll('[data-m]').forEach(b=>b.className=+b.dataset.m===S[1]?'on':'')}
 const parse=makeParser((cmd,d)=>{if(cmd===4){Object.assign(S,fields(d));show()}});
 const canBT=!!navigator.bluetooth;
 function preview(){if(demo)return;$('st').textContent='XEM THỬ: số liệu mẫu, không nối sạc. Muốn nối thật, mở bằng Bluefy.';let x=0;const step=()=>{const m=S[1]||2,a=(m===3?45:m===1?96:66)+Math.sin(x++/3)*3;Object.assign(S,{1:m,2:32,3:20000,4:Math.round(a*50),5:Math.round(a*10),8:9000,9:2000+Math.round(Math.sin(x/2)*100),10:180+Math.round(Math.sin(x/2)*9),13:5000,14:900,15:45});show()};step();demo=setInterval(step,1000)}
